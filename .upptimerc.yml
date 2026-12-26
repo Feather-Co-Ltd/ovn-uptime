@@ -30,7 +30,12 @@ status-website:
   logoUrl: "https://status.ovn.one/ovn-logo.svg"
   hideNavTitle: true
   hideNavLogo: true
-  css: "nav{display:none!important}main{padding-top:2.5rem}footer{opacity:1!important}"
+  introTitle: 시스템 상태 현황
+  introMessage: 오븐 서비스의 현재 상태와 지난 장애를 확인할 수 있어요.
+  css: '@import url("/ovn.css");'
+
+graphBackgroundColor: "#fcdcd5"
+graphBorderColor: "#f24e2c"
 
 i18n:
   activeIncidents: 현재 발생 중인 장애
@@ -60,7 +65,7 @@ i18n:
   degraded: 🟨 성능 저하
   ms: ms
   loading: 불러오는 중
-  footer: '<img src="https://status.ovn.one/ovn-logo.svg" alt="오븐" style="height:2rem;width:auto;vertical-align:middle" />'
+  footer: '<a href="https://artovn.com"><img src="https://status.ovn.one/ovn-logo.svg" alt="오븐" /></a><a href="https://artovn.com/about">오븐 소개</a><a href="https://artovn.com/notices">공지사항</a><a href="https://artovn.com/legal/terms">이용약관</a><a href="https://artovn.com/legal/privacy">개인정보처리방침</a>'
   rateLimitExceededTitle: 요청 한도 초과
   rateLimitExceededIntro: 시간당 요청 한도를 초과해 잠시 후 다시 접속해 주세요.
   rateLimitExceededWhatDoesErrorMean: 이 오류는 무슨 뜻인가요?
