@@ -26,8 +26,9 @@ status-website:
   name: 시스템 상태 현황
   cname: "status.ovn.one"
   theme: light
-  favicon: "https://cdn.ovn.one/brands/ovn_fav.ico"
-  logoUrl: "https://cdn.ovn.one/brands/ovn_logo.png"
+  favicon: "https://artovn.com/favicon.png"
+  logoUrl: "https://status.ovn.one/ovnlog2_n_flat_27.svg"
+  hideNavTitle: true
   introTitle: "**오븐(OVN)** 서비스의 실시간 시스템 상태입니다."
   introMessage: "오븐 웹사이트, 지원센터, 이미지 서버, 알림 서버의 상태를 실시간으로 확인할 수 있습니다."
 
