@@ -1,0 +1,119 @@
+/* artovn.com 디자인(resources/css/home-figma.css)을 옮긴 상태 페이지 스타일.
+   .upptimerc.yml의 status-website.css에서 불러온다. */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+:root {
+  --ember: #f24e2c;
+  --charcoal: #34302f;
+  --muted: #707070;
+  --line: rgb(145 145 145 / 0.2);
+  --body-background-color: #fff;
+  --body-text-color: #000;
+  --card-border-color: var(--line);
+  --up: #16a34a;
+  --down: #dc2626;
+  --degraded: #d97706;
+  --change-background-color: rgb(242 78 44 / 0.12);
+  --error-button-border-color: var(--charcoal);
+  --error-button-background-color: var(--charcoal);
+  --submit-button-border-color: var(--charcoal);
+  --submit-button-background-color: var(--charcoal);
+}
+
+body {
+  padding: 0;
+  font-family: "Pretendard Variable", ui-sans-serif, system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#sapper { display: flex; flex-direction: column; min-height: 100vh; }
+#sapper > nav { display: none; }
+#sapper > main { flex: 1; width: 100%; padding-top: 72px; }
+.container { max-width: 1080px; padding-inline: 40px; }
+
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.4; }
+h1 { font-size: clamp(28px, 3.2vw, 40px); }
+h2 { font-size: clamp(22px, 2.2vw, 28px); }
+main > header { text-align: center; }
+main > header h1 { margin: 0; }
+main > header p { margin: 8px 0 0; text-wrap: balance; color: var(--muted); }
+main section h3 { margin: 24px 0 12px; font-size: 15px; font-weight: 600; color: var(--muted); opacity: 1; }
+a { text-underline-offset: 3px; transition: color 150ms; }
+main a:hover { color: var(--ember); }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 4px; }
+
+/* 카드 */
+article, article.up, article.down, article.degraded {
+  padding: 24px;
+  border: 2px solid var(--line);
+  border-left: 2px solid var(--line) !important;
+  border-radius: 16px;
+  color: var(--muted);
+}
+article + article { margin-top: 16px; }
+article h4 { margin: 0 0 8px; font-size: 18px; color: #000; }
+article.link { transition: border-color 150ms; }
+article.link:hover { border-color: rgb(145 145 145 / 0.5) !important; }
+article.down-active { border-color: var(--down) !important; background: #fef2f2; }
+article.down-active.degraded, article.degraded-active { border-color: var(--degraded) !important; background: #fffbeb; }
+article .r a { font-weight: 600; color: var(--ember); text-decoration: none; }
+
+/* 전체 정상 배너. Upptime이 문구 앞에 고정으로 넣는 ✅만 숨긴다. */
+main > article.up {
+  margin-bottom: 32px;
+  border-color: transparent !important;
+  background: #f5f6f7;
+  color: #000;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+main > article.up::first-letter { font-size: 0; }
+
+/* 기간 탭 */
+#sapper .r label { display: block; margin: 0; padding: 10px 14px; border-bottom: 3px solid transparent; color: #767676; font-weight: 700; cursor: pointer; }
+#sapper .r input { display: block; position: absolute; opacity: 0; pointer-events: none; }
+#sapper .r input:checked + label { color: #000; border-bottom-color: #000; }
+#sapper .r input:focus-visible + label { outline: 2px solid var(--ember); }
+
+/* 서비스 카드 */
+.live-status { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.live-status .loading { grid-column: 1 / -1; }
+#sapper .live-status article { margin: 0; padding-bottom: 112px; overflow: hidden; background-image: none; }
+/* 그래프 PNG는 색이 고정이라 모양만 마스크로 쓰고 브랜드 색을 칠한다. */
+.live-status article::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 88px;
+  background: linear-gradient(rgb(242 78 44 / 0.45), rgb(242 78 44 / 0.08));
+  -webkit-mask: var(--background) center / 100% 100% no-repeat;
+  mask: var(--background) center / 100% 100% no-repeat;
+}
+.live-status article h4 { padding-right: 24px; }
+.live-status article h4::after { content: ""; position: absolute; top: 32px; right: 24px; width: 10px; height: 10px; border-radius: 50%; background: var(--up); }
+.live-status article.down h4::after { background: var(--down); }
+.live-status article.degraded h4::after { background: var(--degraded); }
+.live-status .data { color: #000; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* 상세 페이지 */
+.tag, .tag.up, .tag.down, .tag.degraded, .tag.open, .tag.closed { padding: 6px 14px; border-radius: 999px; background: #eee !important; color: #4d4d4d; font-size: 14px; font-weight: 700; }
+dl dt { font-size: 14px; font-weight: 600; color: var(--muted); }
+dl dd { font-size: 20px; font-weight: 700; }
+
+/* 푸터 */
+#sapper > footer { margin-top: 72px; padding: 48px 40px; border-radius: 40px 40px 0 0; background: #f5f6f7; color: rgb(52 48 47 / 0.75); font-size: 14px; font-weight: 500; opacity: 1; }
+footer p { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; max-width: 1000px; margin: 0 auto; }
+footer img { display: block; height: 32px; width: auto; }
+footer p a:first-child { margin-right: auto; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--ember); }
+
+@media (max-width: 720px) {
+  .container { padding-inline: 20px; }
+  #sapper > main { padding-top: 40px; }
+  .live-status { grid-template-columns: minmax(0, 1fr); }
+  #sapper .r label { padding-inline: 10px; }
+  #sapper > footer { padding: 40px 20px; border-radius: 28px 28px 0 0; }
+  footer p a:first-child { width: 100%; }
+}
