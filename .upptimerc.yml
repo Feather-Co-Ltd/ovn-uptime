@@ -28,15 +28,91 @@ status-website:
   theme: light
   favicon: "https://cdn.ovn.one/brands/ovn_fav.ico"
   logoUrl: "https://cdn.ovn.one/brands/ovn_logo.png"
-  i18n:
-    activeIncidents: 현재 발생 중인 장애
-    allSystemsOperational: 모든 시스템이 정상 작동 중입니다
-    incidentReport: 장애 리포트
-    activeIncidentSummary: "$OPENED에 시작됨 ($POSTS개의 업데이트)"
-    liveStatus: 실시간 상태
-    overallUptime: "전체 가동률: $UPTIME"
-    degradedPerformance: 성능 저하
-    completeOutage: 전체 중단
-    partialOutage: 부분 중단
-    majorOutage: 대규모 장애
-    footer: 본 페이지는 [Upptime]($REPO)으로 자동 구동됩니다.
+  introTitle: "**오븐(OVN)** 서비스의 실시간 시스템 상태입니다."
+  introMessage: "이 페이지는 [GitHub 저장소](https://github.com/dragonjuno/ovn-uptime)의 실시간 데이터를 사용합니다. 장애 리포트는 [이슈](https://github.com/dragonjuno/ovn-uptime/issues)에서 확인할 수 있습니다."
+  navbar:
+    - title: 상태
+      href: /
+    - title: GitHub
+      href: https://github.com/$OWNER/$REPO
+
+i18n:
+  activeIncidents: 현재 발생 중인 장애
+  allSystemsOperational: 🟩 모든 시스템이 정상 작동 중입니다
+  incidentReport: "장애 #$NUMBER 리포트 →"
+  activeIncidentSummary: "$DATE에 시작됨 · 업데이트 $POSTS개"
+  incidentTitle: "장애 #$NUMBER 상세"
+  incidentDetails: 장애 상세
+  incidentFixed: 해결됨
+  incidentOngoing: 진행 중
+  incidentOpenedAt: 시작 시각
+  incidentClosedAt: 종료 시각
+  incidentViewOnGitHub: GitHub에서 보고 구독하기
+  incidentCommentSummary: "$DATE에 $AUTHOR님이 게시함"
+  incidentBack: ← 모든 장애로 돌아가기
+  pastIncidents: 지난 장애
+  pastIncidentsResolved: "$MINUTES분 만에 해결됨 · 업데이트 $POSTS개"
+  liveStatus: 실시간 상태
+  overallUptime: "전체 가동률: $UPTIME"
+  overallUptimeTitle: 전체 가동률
+  averageResponseTime: "평균 응답 시간: $TIMEms"
+  averageResponseTimeTitle: 평균 응답 시간
+  sevelDayResponseTime: 7일 응답 시간
+  responseTimeMs: 응답 시간 (ms)
+  up: 🟩 정상
+  down: 🟥 중단
+  degraded: 🟨 성능 저하
+  ms: ms
+  loading: 불러오는 중
+  navGitHub: GitHub
+  footer: 본 페이지는 [오픈 소스]($REPO)이며 [Upptime](https://upptime.js.org)으로 구동됩니다.
+  rateLimitExceededTitle: 요청 한도 초과
+  rateLimitExceededIntro: 시간당 요청 한도를 초과해 잠시 후 다시 접속해야 합니다. GitHub 개인 액세스 토큰을 추가하면 계속 이용할 수 있습니다.
+  rateLimitExceededWhatDoesErrorMean: 이 오류는 무슨 뜻인가요?
+  rateLimitExceededErrorMeaning: 이 웹사이트는 GitHub API로 각 웹사이트의 실시간 상태를 가져옵니다. 기본적으로 GitHub는 IP당 시간당 60회 요청을 허용하는데, 그 한도를 모두 사용했습니다.
+  rateLimitExceededErrorHowCanFix: 어떻게 해결할 수 있나요?
+  rateLimitExceededErrorFix: 한 시간 뒤 IP 한도가 초기화되거나, 시간당 5,000회 요청이 가능한 GitHub 개인 액세스 토큰을 추가할 수 있습니다.
+  rateLimitExceededGeneratePAT: 개인 액세스 토큰 만드는 방법 알아보기
+  rateLimitExceededHasSet: 개인 액세스 토큰이 설정되어 있습니다.
+  rateLimitExceededRemoveToken: 토큰 제거
+  rateLimitExceededGitHubPAT: GitHub 개인 액세스 토큰
+  rateLimitExceededCopyPastePAT: 토큰을 복사해 붙여넣으세요
+  rateLimitExceededSaveToken: 토큰 저장
+  errorTitle: 오류가 발생했습니다
+  errorIntro: 최신 상태 정보를 가져오는 중 오류가 발생했습니다.
+  errorText: 잠시 후 다시 시도해 주세요.
+  errorHome: 홈페이지로 이동
+  pastScheduledMaintenance: 지난 예정 점검
+  scheduledMaintenance: 예정 점검
+  scheduledMaintenanceSummaryStarted: "$DATE에 시작됨 · $DURATION분 예정"
+  scheduledMaintenanceSummaryStarts: "$DATE에 시작 예정 · $DURATION분 예정"
+  startedAt: 시작 시각
+  startsAt: 시작 예정 시각
+  duration: 소요 시간
+  durationMin: "$DURATION분"
+  incidentCompleted: 완료됨
+  incidentScheduled: 예정됨
+  duration24H: 24시간
+  duration7D: 7일
+  duration30D: 30일
+  duration1Y: 1년
+  durationAll: 전체
+  locale: ko-KR
+  url: URL
+  status: 상태
+  history: 기록
+  responseTime: 응답 시간
+  responseTimeDay: 24시간 응답 시간
+  responseTimeWeek: 7일 응답 시간
+  responseTimeMonth: 30일 응답 시간
+  responseTimeYear: 1년 응답 시간
+  responseTimeGraphAlt: 응답 시간 그래프
+  uptime: 가동률
+  uptimeDay: 24시간 가동률
+  uptimeWeek: 7일 가동률
+  uptimeMonth: 30일 가동률
+  uptimeYear: 1년 가동률
+  degradedPerformance: 🟨 성능 저하
+  completeOutage: 🟥 전체 중단
+  partialOutage: 🟧 부분 중단
+  majorOutage: 대규모 장애
