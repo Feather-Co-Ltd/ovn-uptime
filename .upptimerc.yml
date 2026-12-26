@@ -30,6 +30,9 @@ status-website:
   logoUrl: "https://status.ovn.one/ovn-logo.svg"
   hideNavTitle: true
   hideNavLogo: true
+  navbar:
+    - title: ← 전체 현황으로 돌아가기
+      href: /
   introTitle: 시스템 상태 현황
   introMessage: 오븐 서비스의 현재 상태와 지난 장애를 확인할 수 있어요.
   css: '@import url("/ovn.css");'
