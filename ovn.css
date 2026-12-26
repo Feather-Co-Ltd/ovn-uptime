@@ -27,8 +27,15 @@ body {
   overflow-wrap: anywhere;
 }
 #sapper { display: flex; flex-direction: column; min-height: 100vh; }
-#sapper > nav { display: none; }
+/* 돌아가기 메뉴. 홈에서는 항목이 aria-current가 되므로 숨긴다. */
+#sapper > nav { margin: 0; padding: 32px 0 0; border: 0; background: none; }
+#sapper > nav:has([aria-current]) { display: none; }
+#sapper > nav .container { width: 100%; }
+#sapper > nav .container > div { display: none; }
+#sapper > nav li a { padding: 8px 0; font-weight: 600; color: var(--muted); }
+#sapper > nav li a:hover { color: var(--ember); }
 #sapper > main { flex: 1; width: 100%; padding-top: 72px; }
+#sapper > nav:not(:has([aria-current])) + main { padding-top: 24px; }
 .container { max-width: 1080px; padding-inline: 40px; }
 
 h1, h2, h3, h4 { font-weight: 700; line-height: 1.4; }
