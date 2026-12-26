@@ -1,4 +1,4 @@
-owner: dragonjuno
+owner: Feather-Co-Ltd
 repo: ovn-uptime
 
 secrets:
@@ -38,7 +38,7 @@ status-website:
   # Cloudflare가 CSS와 JS를 4시간 캐시한다. assets의 ovn.css나 ovn.js를 고치면 v 값을 올린다.
   css: '@import url("/ovn.css?v=4");'
   scripts:
-    - src: https://status.ovn.one/ovn.js?v=2
+    - src: https://status.ovn.one/ovn.js?v=3
       async: true
   # 깃헙 API 한도는 IP당 시간당 60회이고 홈은 한 번에 4회를 쓴다. 5분 캐시면 새로고침을 반복해도 48회다.
   productionCacheTime: 300000

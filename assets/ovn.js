@@ -43,7 +43,7 @@
     if (!summary || summary.parentElement.querySelector(".cause")) return;
     let body;
     try {
-      body = JSON.parse(localStorage.getItem(`issue-dragonjuno-ovn-uptime-${number}`)).data.data.body;
+      body = JSON.parse(localStorage.getItem(`issue-Feather-Co-Ltd-ovn-uptime-${number}`)).data.data.body;
     } catch { return; }
     const code = body?.match(/HTTP code: (\d+)/)?.[1];
     const card = document.createElement("article");
