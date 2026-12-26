@@ -35,8 +35,13 @@ status-website:
       href: /
   introTitle: 시스템 상태 현황
   introMessage: 오븐 서비스의 현재 상태와 지난 장애를 확인할 수 있어요.
-  # Cloudflare가 CSS를 4시간 캐시한다. assets/ovn.css를 고치면 v 값을 올린다.
-  css: '@import url("/ovn.css?v=2");'
+  # Cloudflare가 CSS와 JS를 4시간 캐시한다. assets의 ovn.css나 ovn.js를 고치면 v 값을 올린다.
+  css: '@import url("/ovn.css?v=3");'
+  scripts:
+    - src: https://status.ovn.one/ovn.js?v=1
+      async: true
+  # 깃헙 API 한도는 IP당 시간당 60회이고 홈은 한 번에 4회를 쓴다. 5분 캐시면 새로고침을 반복해도 48회다.
+  productionCacheTime: 300000
 
 graphBackgroundColor: "#fcdcd5"
 graphBorderColor: "#f24e2c"
@@ -62,7 +67,7 @@ i18n:
   overallUptimeTitle: 전체 가동률
   averageResponseTime: "평균 응답 시간: $TIMEms"
   averageResponseTimeTitle: 평균 응답 시간
-  sevelDayResponseTime: 7일 응답 시간
+  sevelDayResponseTime: 최근 응답 시간
   responseTimeMs: 응답 시간 (ms)
   up: 🟩 정상
   down: 🟥 중단
@@ -70,8 +75,8 @@ i18n:
   ms: ms
   loading: 불러오는 중
   footer: '<a href="https://artovn.com"><img src="https://status.ovn.one/ovn-logo.svg" alt="오븐" /></a><a href="https://artovn.com/about">오븐 소개</a><a href="https://artovn.com/notices">공지사항</a><a href="https://artovn.com/legal/terms">이용약관</a><a href="https://artovn.com/legal/privacy">개인정보처리방침</a>'
-  rateLimitExceededTitle: 요청 한도 초과
-  rateLimitExceededIntro: 시간당 요청 한도를 초과해 잠시 후 다시 접속해 주세요.
+  rateLimitExceededTitle: 잠시 후 다시 확인해 주세요
+  rateLimitExceededIntro: 짧은 시간에 요청이 많아 상태 정보를 불러오지 못했어요. 길어도 1시간 안에 다시 볼 수 있어요.
   rateLimitExceededWhatDoesErrorMean: 이 오류는 무슨 뜻인가요?
   rateLimitExceededErrorMeaning: 실시간 상태 정보를 가져오는 요청 한도를 모두 사용했습니다.
   rateLimitExceededErrorHowCanFix: 어떻게 해결할 수 있나요?
@@ -81,7 +86,8 @@ i18n:
   rateLimitExceededRemoveToken: 토큰 제거
   rateLimitExceededGitHubPAT: 개인 액세스 토큰
   rateLimitExceededCopyPastePAT: 토큰을 복사해 붙여넣으세요
-  rateLimitExceededSaveToken: 토큰 저장
+  # 토큰 입력칸은 ovn.css에서 숨긴다. 빈 값으로 저장하면 홈으로 이동하므로 다시 시도 버튼으로 쓴다.
+  rateLimitExceededSaveToken: 다시 시도
   errorTitle: 오류가 발생했습니다
   errorIntro: 최신 상태 정보를 가져오는 중 오류가 발생했습니다.
   errorText: 잠시 후 다시 시도해 주세요.
