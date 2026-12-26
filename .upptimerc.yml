@@ -35,7 +35,8 @@ status-website:
       href: /
   introTitle: 시스템 상태 현황
   introMessage: 오븐 서비스의 현재 상태와 지난 장애를 확인할 수 있어요.
-  css: '@import url("/ovn.css");'
+  # Cloudflare가 CSS를 4시간 캐시한다. assets/ovn.css를 고치면 v 값을 올린다.
+  css: '@import url("/ovn.css?v=2");'
 
 graphBackgroundColor: "#fcdcd5"
 graphBorderColor: "#f24e2c"
